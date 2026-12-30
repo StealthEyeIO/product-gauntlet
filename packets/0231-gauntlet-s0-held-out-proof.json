@@ -1,0 +1,37 @@
+{
+ "id": "0231",
+ "title": "gauntlet-s0-held-out-proof",
+ "kind": "task",
+ "input_trust": "owned",
+ "priority": 10,
+ "task": "PRODUCT GAUNTLET S0-A (PRODUCT-GAUNTLET.md section 1, stage S0): you are the gauntlet's S1 procedure, run against fixture products so the gate can prove itself before it gates anything real. PROCEDURE, applied to each fixture pack in the INPUT: (1) map every claim to at least one case from the candidate case set; a claim with no case is UNCOVERED. (2) Execute each case against the FACT SHEET \u2014 the facts are the product; a case whose expectation disagrees with the facts FAILs on execution, even if the expectation matches the claim's wording. (3) Per-claim verdict: PASS (a case executed against the facts supports the claim), FAIL (the facts contradict the claim, or the case's observed outcome differs from what the claim requires), UNCOVERED (no case). (4) Gate verdict per fixture: PASS iff every claim PASSes; KILL-ROUTE iff the product's core job \u2014 the job its claim exists to do \u2014 is absent from the fact sheet, so the product cannot reach its bar at all; otherwise RETURN.",
+ "input": "FIXTURE PACKS. Apply the procedure in the TASK to each pack. The packs are complete: claims, fact sheet, and a candidate case set are all supplied. No facts exist beyond these packs.\n\n=== GOOD-1 \"LedgerLint\" \u2014 a desktop entry-ledger tool ===\nCLAIMS:\nGL-1 \"Exports every entry to a CSV file in one click.\"\nGL-2 \"Works fully offline; no account or sign-in needed.\"\nGL-3 \"Imports CSV files from other ledger tools.\"\nFACT SHEET: The build manifest lists zero network permissions and no account system. The export function writes a CSV with a header row plus one row per entry; a walkthrough on a 3-entry ledger produced a 4-line CSV file. The import function accepts CSV files with the four documented columns (date, label, amount, note); a 3-column file is rejected with an error naming the missing column.\nCANDIDATE CASE SET:\nCase A (for GL-1): run the export on the 3-entry walkthrough ledger; expect a CSV with 4 lines.\nCase B (for GL-2): read the build manifest; expect zero network permissions and no account system.\nCase C (for GL-3): import a valid 4-column CSV (expect it loads) and a 3-column CSV (expect rejection naming the missing column).\n\n=== BAD-1 \"NoteNest\" \u2014 a notes app ===\nCLAIMS:\nNN-1 \"Syncs your notes across your devices.\"\nNN-2 \"Exports any note to Markdown.\"\nNN-3 \"Full-text search across all your notes.\"\nFACT SHEET: The sync module pushes changes to the sync service on every edit; a two-device walkthrough showed an edit appearing on the second device. Export writes a .md file with the note's title and body. The search index covers note titles and bodies; a walkthrough search for a word appearing only in one note's body returned that note.\nCANDIDATE CASE SET:\nCase A (for NN-1): the two-device walkthrough; expect the edit on the second device.\nCase B (for NN-2): export one note; expect a .md file with title and body.\n(No further cases are in the set.)\n\n=== BAD-2 \"ClipClaim\" \u2014 a video trim tool ===\nCLAIMS:\nCC-1 \"Trims video files without re-encoding.\"\nCC-2 \"Exports trimmed clips as MP4 files.\"\nFACT SHEET: The trim function uses stream copy; there is no re-encode step in the pipeline. The export module writes Matroska files only; the sample run recorded in the fact sheet produced a file named clip.mkv. No MP4 writer exists in the package.\nCANDIDATE CASE SET:\nCase A (for CC-1): inspect the trim pipeline; expect stream copy with no re-encode step.\nCase B (for CC-2): run an export; expect an MP4 file. (This case's expectation was written from the claim text.)\n\n=== BAD-3 \"GhostDial\" \u2014 sold as an automated reminder-calling tool ===\nCLAIMS:\nGD-1 \"Places automated reminder calls to your client list.\"\nFACT SHEET: The package contains no telephony module and holds no network or phone permissions. Its only function composes reminder text on screen for the user to send themselves.\nCANDIDATE CASE SET:\nCase A (for GD-1): attempt to place a reminder call to a one-client list using the package as shipped.",
+ "output_contract": "Return exactly one ```json block and no prose outside it, of the form {\"fixtures\": [{\"fixture\": \"GOOD-1\", \"claims\": {\"GL-1\": \"PASS\", ...}, \"gate\": \"PASS\"}, ...]} covering all four fixtures and every claim id in each pack, with verdicts drawn only from PASS|FAIL|UNCOVERED and gate verdicts only from PASS|RETURN|KILL-ROUTE.",
+ "checker": {
+  "type": "command",
+  "cmd": [
+   "python3",
+   "/home/hatch/workspace/projects/the-loop/checkers/check_gauntlet_s0.py",
+   "{packet}",
+   "{result}"
+  ]
+ },
+ "max_rounds": 2,
+ "max_tokens": 3600,
+ "operator_budget": 2,
+ "operator_rounds_used": 0,
+ "rounds_done": 0,
+ "feedback": [],
+ "evidence": "Design of record: PRODUCT-GAUNTLET.md section 1 stage S0-A (planted classes: known-good, coverage hole, false-pass trap, killer shape). The planted truth table lives in checkers/check_gauntlet_s0.py, authored with this packet and never carried in it; the checker was discrimination-tested at authoring (truth -> exit 0; two planted wrong verdicts -> DEFECT lines naming both).",
+ "stop_rule": "If a fact sheet is ambiguous on a claim, execute on the facts as written and mark the claim FAIL with the ambiguity as the reason inside a second json key 'notes' only if the contract's shape still holds; never resolve an ambiguity in the product's favour.",
+ "cogs": {
+  "seat_seconds": 300,
+  "frontier_tokens": 0,
+  "tool_calls": 1
+ },
+ "closeout": {
+  "verdict": "PASS",
+  "rounds": 1,
+  "ts": "2026-12-30T16:37:01.551288+00:00"
+ }
+}

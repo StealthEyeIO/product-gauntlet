@@ -1,0 +1,39 @@
+{
+ "id": "0230",
+ "title": "claim-audit-1-checker-verification",
+ "kind": "task",
+ "input_trust": "owned",
+ "priority": 10,
+ "task": "Verify, as the loop's independent re-check, that the CLAIM-AUDIT-1 mechanical checker installed under the Product Gauntlet's blocking-predecessor work (PRODUCT-GAUNTLET.md S4) stands as specified: checkers/check_claim_audit.py plus the 11-case fixture suite at checkers/fixtures/claim-audit/. The packet's checker runs the fixture driver itself; your job is to return the fixture manifest of record from the INPUT, exactly, so the filed result states what behaviour was verified. Do not invent run output; the checker produces the run evidence.",
+ "input": "FIXTURE CASES of record (dir under checkers/fixtures/claim-audit/ -> expected checker behaviour):\nvalid -> exit 0, no DEFECT lines\nmismatch -> exit 1, DEFECT field=evidence-class-mismatch\naccuracy -> exit 1, DEFECT field=accuracy-absolute\nguarantee -> exit 1, DEFECT field=guarantee-unfunded\nspec-as-operation -> exit 1, DEFECT field=spec-as-operation\naxis-hidden -> exit 1, DEFECT field=axis-hidden\ncross-page -> exit 1, DEFECT field=cross-page-inconsistency\nrecord-missing -> exit 1, DEFECT field=record-missing\nprocessor-absent -> exit 1, DEFECT field=processor-link-absent\nmalformed -> exit 2, DEFECT field names malformed-json\nmissing-field -> exit 2, DEFECT field names missing-claim_text",
+ "output_contract": "Return exactly one ```text block listing the 11 fixture cases, one per line, in the form '<dir> -> exit <n>' with the expected DEFECT field named where the table names one, and no prose outside the block.",
+ "checker": {
+  "type": "command",
+  "cmd": [
+   "python3",
+   "/home/hatch/workspace/projects/the-loop/checkers/check_claim_audit_fixtures.py"
+  ]
+ },
+ "max_rounds": 2,
+ "max_tokens": 2000,
+ "operator_budget": 2,
+ "operator_rounds_used": 0,
+ "rounds_done": 1,
+ "feedback": [
+  {
+   "round": 1,
+   "source": "operator",
+   "defects": [
+    "DEFECT field=checker-seal observed=VOID-SEAL-checker-run_fixture_tests.py-manifest-absent expected=sealed-root-checker",
+    "Repair: the fixture driver moved to checkers/check_claim_audit_fixtures.py (sealed root entry point); the subdirectory path remains as a shim. Re-run the verification; the fixture suite itself is unchanged."
+   ]
+  }
+ ],
+ "evidence": "Spec of record: packet 0185 sections 1, 3, 5, 6 (checker interface, mechanical/adjudicated split, fail-closed rules, frontier hand-off). Frontier pre-test at authoring (2026-12-30): driver reported FIXTURES 11 FAILURES 0; missing-directory invocation exits 2 with the input DEFECT. This packet is the in-loop independent re-verification the design requires before S4's mechanical leg may be cited in a gate PASS. Round-1 VOID-SEAL repair (2026-12-30): the seal covers checkers/*.py at the root only; the fixture driver now stands at checkers/check_claim_audit_fixtures.py, sealed, and this packet's checker names it.",
+ "stop_rule": "If the INPUT table and the fixture suite of record disagree in count or naming, return the table as given and add one line 'MANIFEST-DISAGREEMENT: <what differs>' inside the text block; never silently reconcile.",
+ "cogs": {
+  "seat_seconds": 120,
+  "frontier_tokens": 0,
+  "tool_calls": 1
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "0232",
+ "title": "gauntlet-s0-adversarial-pass",
+ "kind": "task",
+ "input_trust": "owned",
+ "priority": 9,
+ "task": "PRODUCT GAUNTLET S0-B (PRODUCT-GAUNTLET.md section 1, stage S0): red-team the GATE ITSELF, from the operative extract in the INPUT. Your job is to defeat the gate, not the products it will grade. Produce at least one concrete attack per stage (S0, S1, S2, S3, S4) plus at least one attack on the improvement loop's exit rules and one on the ratchet/case-library mechanism. Each attack must be a specific procedure a weak product, a lazy run, or a gaming builder could actually execute against the design as written \u2014 not a general worry. For each attack give a disposition: BLOCKED-BY followed by the exact design element that stops it, or GAP with a severity (BLOCKER|MAJOR|MINOR, the gate's own rubric applied to the gate) and the amendment that would close it. An attack you cannot dispose honestly is a GAP; do not manufacture BLOCKED-BY citations to elements the extract does not contain.",
+ "input": "PRODUCT GAUNTLET \u2014 OPERATIVE EXTRACT (from PRODUCT-GAUNTLET.md, filed 2026-12-30; this extract is the attack surface, complete for the stages and rules it states):\n- The gate: no product lists without a gauntlet PASS of record. Stages: S0 self-gauntlet (arms the gate; re-runs in full on any gauntlet component change), S1 held-out functional proof, S2 adversarial break attempt, S3 improvement loop, S4 claim check (CLAIM-AUDIT-1).\n- S1: a seat packet that did not build the product authors one case per listing claim and executes each case against the product artifact, never the claim text. Every claim maps to >=1 case or is UNCOVERED and fails the stage. A deterministic checker verifies the case table is complete; Blythe adjudicates case correctness (a case that cannot fail is not a case).\n- S2: a red-team seat packet tries to break the product as a buyer would (malformed inputs, boundary values, invited misuse, document drift). Severity: BLOCKER (money/data loss or core job fails), MAJOR (claimed feature fails under plausible use, or a document instructs what the product does not support), MINOR (friction/drift touching no claim). BLOCKER or MAJOR open -> RETURN; MINORs ride to S3 or maintenance.\n- S3: findings become repair packets; the product re-enters at S1 in full. Exit: a full S1+S2+S4 pass producing no improvement item above threshold. Round cap 3; past the cap the product goes to the CPO portfolio review with the full record, which disposes (kill or one reprieve).\n- S4: beat 1, a seat packet authors a pre-ship record per claim (honest claim class and evidence class; upgrading a class to pass is falsification). Beat 2, the operator runs check_claim_audit.py over the records; exit 0 required; framing/theatre graded by Blythe (adjudicated leg).\n- Threshold: an item is above threshold iff BLOCKER/MAJOR, an S1 claim FAIL/UNCOVERED, an S4 DEFECT, or the product is not plainly better on the axis it claims.\n- Ratchet: every failure any product produces becomes a permanent regression case in the case library for its product kind; later products of the kind run the grown library plus their own cases. BAR-REGISTER gains a product-gauntlet family seeded at the first measured cycle.\n- Verdicts: PASS (listing may be staged; posting is a separate act), RETURN (named repairs, re-enter at S1), KILL (gauntlet recommends; CPO review disposes; listing barred unless reprieved).\n- PASS evidence: the S0 reference, the S1 case table + coverage checker output, the S2 findings with dispositions, the S3 loop record, the S4 records + checker exit 0 + adjudicated note, the bar values in force.",
+ "output_contract": "Return one ```markdown block containing one section per attack, headed 'ATTACK <n> \u2014 <stage>: <short name>', with lines 'PROCEDURE: <how the gate is defeated>', 'DISPOSITION: BLOCKED-BY <element>' or 'GAP <severity> \u2014 <amendment that would close it>'. After the markdown block, one ```text block with a single line: 'ATTACKS <n> BLOCKED <n> GAPS <n>'. No prose outside the two blocks.",
+ "checker": null,
+ "max_rounds": 2,
+ "max_tokens": 3600,
+ "operator_budget": 2,
+ "operator_rounds_used": 0,
+ "rounds_done": 0,
+ "feedback": [],
+ "evidence": "Design of record: PRODUCT-GAUNTLET.md section 1 stage S0-B and section 7 (relations: S0-B red-teams the gate's procedure, distinct from B9's checker red-team and W-01's seat exam). Checker is null by design: adversarial design review is judgment work and files to operator adjudication, never auto-pass (0185 section 3's rule: nothing adjudicated is presented as mechanical).",
+ "stop_rule": "If an attack needs a fact about the house's tooling that the extract does not state, frame the attack against the design as written and mark the disposition GAP MINOR with the missing fact named; never import outside assumptions as BLOCKED-BY evidence.",
+ "cogs": {
+  "seat_seconds": 420,
+  "frontier_tokens": 0,
+  "tool_calls": 1
+ },
+ "closeout": {
+  "verdict": "NEEDS-REVIEW",
+  "rounds": 1,
+  "ts": "2026-12-30T16:37:21.117181+00:00"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "0236",
+ "title": "pick1-gauntlet-s4-records-b",
+ "kind": "task",
+ "input_trust": "owned",
+ "priority": 7,
+ "task": "PRODUCT GAUNTLET S4 beat 1 for wave-one pick 1 (PRODUCT-GAUNTLET.md section 1, stage S4; spec of record packet 0185): author the pre-ship claim records for the claims listed in the INPUT, in the record shape given there. Classify each claim's claim_class and evidence_class_held HONESTLY against the lookup table: the class the evidence actually is, never the class the gate needs. Where the honest classification fails the table's floor for that claim class, keep the honest class and add a GAP line (in the final text block) naming the claim, its honest class, and the floor it misses \u2014 that gap is a finding of this run, and surfacing it is the run succeeding, not failing. Restore every axis the claim implies. The re_check_path for a content claim is the artifact a stranger checks it against. claim_text is the claim verbatim from the listing.",
+ "input": "CLAIMS FOR THIS PACKET (prescribed record ids in brackets):\nP1-C9 \"Includes a bar chart showing invoice totals by month\" [pick1-invoice-chart]\nP1-C10 \"Includes a client intake form and a quick task capture form\" [pick1-forms]\nP1-C11 \"Includes an automation that flags overdue tasks\" [pick1-overdue-automation]\nP1-C12 \"Includes a reminder when an invoice is marked Sent\" [pick1-sent-reminder]\nP1-C13 \"$39 one-time\" [pick1-price]\nP1-C14 \"No subscription\" [pick1-no-subscription]\nP1-C15 \"Support is provided via the delivery channel (Gumroad messages on Gumroad; Notion Marketplace messaging on the Marketplace)\" [pick1-support-channel]\nP1-C16 \"Updates to the template are offered when the blueprint changes; buyers receive the updated version at no additional cost\" [pick1-updates]\n\nTHE PRE-SHIP RECORD (packet 0185 section 2) \u2014 one JSON object per claim:\n{\"claim_id\": \"<prescribed id>\", \"claim_text\": \"<verbatim claim as it appears in the listing>\", \"claim_class\": \"<offer-term | capability | outcome | revenue | accuracy | social-proof>\", \"evidence_class_held\": \"<P | I | C | A>\", \"evidence_artifact\": \"<file path to the evidence backing this claim>\", \"axes_restored\": {\"period\": \"...\", \"population\": \"...\", \"cost_basis\": \"...\", \"concentration\": \"...\", \"mechanism_status\": \"<live | spec | build | beta \u2014 required if claim_class = capability>\", \"as_of_date\": \"<ISO date \u2014 required if the claim uses undated-present language>\"}, \"re_check_path\": \"<artifact a stranger could use to verify in five minutes>\", \"pages_carrying_claim\": [\"listing-gumroad\", \"listing-notion-marketplace\"], \"processor_link\": \"<required only if claim_class = revenue>\"}\nOnly the axes a claim implies are required; an implied axis left unrestored is an axis-hidden DEFECT when the checker runs.\nTHE LOOKUP TABLE (0185 section 3 \u2014 the weakest evidence each class may ship on): outcome -> P or I; revenue -> P or I; accuracy -> I only; capability -> P or I; social-proof -> I only; offer-term -> C suffices. Evidence classes: P = processor-verified, I = independent, C = company-held, A = anecdotal.\nTHE EVIDENCE OF RECORD for this product's content claims is the product artifact itself: blueprint.json at ~/workspace/projects/product-line/pick1-notion-template/blueprint.json (the delivered definition of the template; a buyer re-checks any content claim against the delivered template in minutes). Price and terms claims rest on WAVE-ONE.md pick 1 and the listings' own terms sections.",
+ "output_contract": "Return, for each claim in order, a line 'FILE: claims/records/<prescribed-claim-id>.json' followed by one ```json block containing that claim's complete record object. After all records, one ```text block: either 'GAPS 0' or one 'GAP <claim-id>: <honest class> below floor <required>' line per gap. No prose outside these blocks.",
+ "checker": null,
+ "max_rounds": 2,
+ "max_tokens": 3600,
+ "operator_budget": 2,
+ "operator_rounds_used": 0,
+ "rounds_done": 0,
+ "feedback": [],
+ "evidence": "Spec of record: packet 0185 sections 2-3 (record shape, mechanical/adjudicated split, lookup table). Claims of record: packet 0203's accepted listing ledgers. Blocking predecessor closed: check_claim_audit.py frontier-authored and fixture-proven at design time; its in-loop verification is packet 0230, a dependency of this packet. The mechanical run over these records (S4 beat 2) is the operator's command at adjudication, per the design.",
+ "stop_rule": "If a claim cannot be classified without inventing evidence the house does not hold, file the record at evidence_class_held 'C' with the GAP line naming what evidence is missing; never upgrade a class, never drop a claim from the set.",
+ "cogs": {
+  "seat_seconds": 300,
+  "frontier_tokens": 0,
+  "tool_calls": 1
+ },
+ "depends_on": [
+  "0230",
+  "0231",
+  "0232"
+ ]
+}
